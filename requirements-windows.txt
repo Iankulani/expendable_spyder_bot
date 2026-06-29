@@ -1,0 +1,19 @@
+# EXPENDABLE_SPYDER_BOT - Windows-Specific Requirements
+# ============================================
+
+-r requirements.txt
+
+# Windows-Specific
+pywin32>=305
+pywinauto>=0.6.8
+keyboard>=0.13.0
+mouse>=0.7.1
+wmi>=1.5.1
+pygetwindow>=0.0.9
+pypiwin32>=223
+
+# Windows Service
+pywin32[service]>=305
+
+# Windows Notification
+win10toast>=0.9

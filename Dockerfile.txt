@@ -1,0 +1,61 @@
+# EXPENDABLE_SPYDER_BOT Dockerfile
+FROM python:3.9-slim
+
+LABEL maintainer="Ian Carter Kulani"
+LABEL version="3.0.0"
+LABEL description="EXPENDABLE_SPYDER_BOT - Cybersecurity Automation Platform"
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    nmap \
+    nikto \
+    whois \
+    traceroute \
+    dnsutils \
+    netcat-openbsd \
+    iptables \
+    curl \
+    wget \
+    git \
+    build-essential \
+    python3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create app directory
+WORKDIR /app
+
+# Copy requirements first for better caching
+COPY requirements.txt .
+COPY requirements-minimal.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt || \
+    pip install --no-cache-dir -r requirements-minimal.txt
+
+# Copy application code
+COPY expendable_spyder_bot.py .
+
+# Create necessary directories
+RUN mkdir -p .expendable_spyder_bot \
+    .expendable_spyder_bot/payloads \
+    .expendable_spyder_bot/keyloggers \
+    .expendable_spyder_bot/reports \
+    .expendable_spyder_bot/phishing_pages \
+    .expendable_spyder_bot/captured_credentials \
+    .expendable_spyder_bot/ssh_keys \
+    .expendable_spyder_bot/traffic_logs \
+    .expendable_spyder_bot/dos_logs \
+    .expendable_spyder_bot/agents \
+    .expendable_spyder_bot/keylogger_deploy \
+    .expendable_spyder_bot/pdf_payloads \
+    .expendable_spyder_bot/link_payloads
+
+# Expose ports
+EXPOSE 5000 8080
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+ENV CONFIG_DIR=/app/.expendable_spyder_bot
+
+# Run the application
+CMD ["python", "expendable_spyder_bot.py"]

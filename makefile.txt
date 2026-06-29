@@ -1,0 +1,58 @@
+# EXPENDABLE_SPYDER_BOT Makefile
+
+.PHONY: help install install-dev install-full clean test lint format docker-build docker-up docker-down run
+
+help:
+	@echo "Available commands:"
+	@echo "  install       Install minimal dependencies"
+	@echo "  install-dev   Install development dependencies"
+	@echo "  install-full  Install all dependencies"
+	@echo "  clean         Clean cache and temporary files"
+	@echo "  test          Run tests"
+	@echo "  lint          Run linters"
+	@echo "  format        Format code"
+	@echo "  docker-build  Build Docker image"
+	@echo "  docker-up     Start Docker containers"
+	@echo "  docker-down   Stop Docker containers"
+	@echo "  run           Run the application"
+
+install:
+	pip install -r requirements-minimal.txt
+
+install-dev:
+	pip install -r requirements-dev.txt
+
+install-full:
+	pip install -r requirements.txt
+	pip install -r requirements-dev.txt
+
+clean:
+	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+	find . -type f -name "*.pyc" -delete
+	find . -type f -name "*.pyo" -delete
+	find . -type f -name "*.so" -delete
+	rm -rf .pytest_cache/ .mypy_cache/ .coverage htmlcov/ venv/
+
+test:
+	pytest -v --cov=. --cov-report=html
+
+lint:
+	flake8 .
+	bandit -r .
+	mypy .
+
+format:
+	black .
+	isort .
+
+docker-build:
+	docker build -t expendable-spyder-bot:latest .
+
+docker-up:
+	docker-compose up -d
+
+docker-down:
+	docker-compose down
+
+run:
+	python expendable_spyder_bot.py

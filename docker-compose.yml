@@ -1,0 +1,58 @@
+# EXPENDABLE_SPYDER_BOT Docker Compose Configuration
+version: '3.8'
+
+services:
+  expendable-spyder-bot:
+    build: .
+    container_name: expendable-spyder-bot
+    restart: unless-stopped
+    ports:
+      - "5000:5000"  # Web Dashboard
+      - "8080:8080"  # Phishing Server / Download Server
+    volumes:
+      - ./.expendable_spyder_bot:/app/.expendable_spyder_bot
+      - ./reports:/app/reports
+    environment:
+      - CONFIG_DIR=/app/.expendable_spyder_bot
+      - PYTHONUNBUFFERED=1
+    networks:
+      - expendable-network
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    security_opt:
+      - apparmor:unconfined
+
+  # Optional Redis for caching
+  redis:
+    image: redis:alpine
+    container_name: expendable-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - expendable-network
+
+  # Optional PostgreSQL for production database
+  postgres:
+    image: postgres:15-alpine
+    container_name: expendable-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=expendable
+      - POSTGRES_PASSWORD=expendable_password
+      - POSTGRES_DB=expendable_spyder_bot
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - expendable-network
+
+volumes:
+  redis-data:
+  postgres-data:
+
+networks:
+  expendable-network:
+    driver: bridge
