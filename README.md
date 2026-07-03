@@ -20,6 +20,8 @@ cd expendable_spyder_bot
 python expendable_spyder_bot.py
 ```
 
+
+# Screenshots
 # Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=Iankulani/expendable_spyder_bot&type=Date)](https://star-history.com/#Iankulani/expendable_spyder_bot&Date)
