@@ -10,6 +10,7 @@
 [![Python](https://img.shields.io/badge/python-3.x-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 
 # How to clone the repo
+
 ```bash
 git clone https://github.com/Iankulani/expendable_spyder_bot.git
 cd expendable_spyder_bot
